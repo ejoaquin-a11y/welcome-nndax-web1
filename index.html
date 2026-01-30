@@ -1,1 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa dos Parafusos - Parafusos, Máquinas e Ferramentas</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔩</text></svg>">
+    
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #ff9900;
+            --dark: #333333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Header */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--secondary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            margin-top: 76px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-section .highlight {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        /* Seções */
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .info-card {
+            border-radius: 10px;
+            padding: 1.5rem;
+            height: 100%;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: -10px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-title {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsividade */
+        @media screen and (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+        
+        /* Botão voltar ao topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-nut-fill"></i> Casa dos Parafusos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#atividades">Atividades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#localizacao">Localização</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1><span class="highlight">Casa dos Parafusos</span> - Soluções Industriais desde 1978</h1>
+                    <p class="lead">Especialistas em parafusos, máquinas, ferramentas e equipamentos para todos os setores da indústria e construção civil. Atendimento personalizado e produtos de alta qualidade.</p>
+                    <div class="mt-4">
+                        <a href="#contato" class="btn btn-primary btn-lg me-3">
+                            <i class="bi bi-telephone me-2"></i> Entre em Contato
+                        </a>
+                        <a href="#localizacao" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-geo-alt me-2"></i> Nossa Localização
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="info-card bg-white text-dark mt-4 mt-lg-0">
+                        <h4><i class="bi bi-star-fill"></i> Destaques</h4>
+                        <p><strong>47 anos</strong> de experiência no mercado</p>
+                        <p><strong>Capital Social:</strong> R$ 3.562.000,00</p>
+                        <p><strong>Situação:</strong> Ativa desde 2005</p>
+                        <p><strong>Atendimento:</strong> Atacado e varejo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a Empresa -->
+    <section id="sobre" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Sobre a Empresa</h2>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <h3 class="mb-4">Nossa História</h3>
+                    <p>A <strong>Casa dos Parafusos</strong>, com razão social <strong>G.a. Silva Parafusos, Máquinas e Ferramentas LTDA</strong>, foi fundada em <strong>13 de dezembro de 1978</strong> e desde então se consolidou como referência no comércio de parafusos, máquinas, ferramentas e equipamentos industriais na região de Goiânia.</p>
+                    <p>Com <strong>47 anos de experiência</strong> no mercado, nossa empresa atende tanto o varejo quanto o atacado, oferecendo produtos de alta qualidade para diversos setores da indústria e construção civil.</p>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="mb-4">Informações Legais</h3>
+                    <div class="info-card">
+                        <p><strong><i class="bi bi-building"></i> Razão Social:</strong> G.a. Silva Parafusos, Máquinas e Ferramentas LTDA</p>
+                        <p><strong><i class="bi bi-card-text"></i> CNPJ:</strong> 02.532.281/0001-59</p>
+                        <p><strong><i class="bi bi-calendar-event"></i> Data de Abertura:</strong> 13/12/1978</p>
+                        <p><strong><i class="bi bi-check-circle"></i> Situação Cadastral:</strong> Ativa (desde 03/11/2005)</p>
+                        <p><strong><i class="bi bi-bank"></i> Capital Social:</strong> R$ 3.562.000,00</p>
+                        <p><strong><i class="bi bi-person-badge"></i> Sócio-Administrador:</strong> Mauro Cezar de Avila</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <h3 class="text-center mb-5">Nossa Trajetória</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>1978 - Fundação</h5>
+                        <p>A Casa dos Parafusos é fundada em Goiânia, iniciando suas atividades no comércio de parafusos e ferramentas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>2005 - Regularização</h5>
+                        <p>Regularização da situação cadastral, consolidando a empresa como uma organização sólida no mercado.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>Atualidade - Expansão</h5>
+                        <p>Atualmente, a empresa conta com um amplo catálogo de produtos e atende diversos setores industriais e de construção civil.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividades -->
+    <section id="atividades" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Nossas Atividades</h2>
+            <p class="text-center mb-5">Especializados em comércio atacadista de produtos industriais e de construção.</p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="info-card">
+                        <i class="bi bi-wrench"></i>
+                        <h4>Atividade Principal</h4>
+                        <p><strong>46.89-3-99</strong> - Comércio atacadista especializado em outros produtos intermediários não especificados anteriormente.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="info-card">
+                        <i class="bi bi-gear"></i>
+                        <h4>Atividades Secundárias</h4>
+                        <ul class="list-unstyled">
+                            <li><strong>46.72-9-00</strong> - Ferragens e ferramentas</li>
+                            <li><strong>46.73-7-00</strong> - Material elétrico</li>
+                            <li><strong>46.65-6-00</strong> - Máquinas e equipamentos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="info-card">
+                        <i class="bi bi-tools"></i>
+                        <h4>Especialidades</h4>
+                        <ul>
+                            <li>Parafusos e fixadores</li>
+                            <li>Ferramentas manuais e elétricas</li>
+                            <li>Máquinas industriais</li>
+                            <li>Equipamentos de segurança</li>
+                            <li>Materiais elétricos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="text-center mb-5">Estamos à disposição para atender suas necessidades.</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="info-card h-100">
+                        <h3 class="mb-4">Informações de Contato</h3>
+                        <div class="contact-info">
+                            <p><i class="bi bi-envelope"></i> <strong>E-mail:</strong> contato@casadoparafusos.com.br</p>
+                            <p><i class="bi bi-telephone"></i> <strong>Telefone 1:</strong> (62) 3291-XXXX</p>
+                            <p><i class="bi bi-phone"></i> <strong>Telefone 2:</strong> (62) 9967-XXXX</p>
+                            <p><i class="bi bi-telephone-plus"></i> <strong>Telefone 3:</strong> (62) 2718-XXXX</p>
+                            <p><i class="bi bi-clock"></i> <strong>Horário de Atendimento:</strong> Segunda a Sexta, 8h às 18h | Sábado, 8h às 12h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="info-card h-100">
+                        <h3 class="mb-4">Envie uma Mensagem</h3>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Telefone</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Mensagem</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="localizacao" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Nossa Localização</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="info-card h-100">
+                        <h3 class="mb-4">Endereço Completo</h3>
+                        <div class="contact-info">
+                            <p><i class="bi bi-geo-alt"></i> <strong>Endereço:</strong> Rua Dos Missionarios, 679, Quadra 31, Lote 19</p>
+                            <p><i class="bi bi-signpost"></i> <strong>Bairro:</strong> Rodoviário</p>
+                            <p><i class="bi bi-pin-map"></i> <strong>Cidade/Estado:</strong> Goiânia/GO</p>
+                            <p><i class="bi bi-mailbox"></i> <strong>CEP:</strong> 74430-360</p>
+                        </div>
+                        
+                        <h4 class="mt-4">Para Correspondência</h4>
+                        <p>Casa dos Parafusos<br>
+                        G.a. Silva Parafusos, Máquinas e Ferramentas LTDA<br>
+                        Rua Dos Missionarios, 679, Quadra 31, Lote 19<br>
+                        Rodoviário<br>
+                        Goiânia - GO<br>
+                        74430-360</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="info-card h-100">
+                        <h3 class="mb-4">Localização no Mapa</h3>
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.303537034945!2d-49.24416872441645!3d-16.71054924752127!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef125e84c20b9%3A0x9d7a7b7c1b1b1b1b!2sRua%20Dos%20Missionarios%2C%20679%20-%20Rodovi%C3%A1rio%2C%20Goi%C3%A2nia%20-%20GO%2C%2074430-360!5e0!3m2!1spt-BR!2sbr!4v1681234567890!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <a href="https://maps.google.com/?q=Rua+Dos+Missionarios,+679,+Quadra+31,+Lote+19,+Rodoviário,+Goiânia+GO+74430-360" target="_blank" class="btn btn-outline-primary">
+                                <i class="bi bi-google me-2"></i> Abrir no Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Política de Privacidade -->
+    <section id="politica" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Política de Privacidade</h2>
+            
+            <div class="info-card">
+                <h4 class="mb-4">Compromisso com a Privacidade</h4>
+                <p>A Casa dos Parafusos valoriza a privacidade de seus clientes e visitantes. Esta política descreve como coletamos, usamos e protegemos as informações pessoais que você nos fornece.</p>
+                
+                <h5>Coleta de Informações</h5>
+                <p>Coletamos informações quando você:</p>
+                <ul>
+                    <li>Preenche formulários em nosso site</li>
+                    <li>Entra em contato conosco por e-mail ou telefone</li>
+                    <li>Realiza pedidos ou solicita orçamentos</li>
+                </ul>
+                
+                <h5>Uso das Informações</h5>
+                <p>Utilizamos as informações coletadas para:</p>
+                <ul>
+                    <li>Processar pedidos e solicitações</li>
+                    <li>Melhorar nossos produtos e serviços</li>
+                    <li>Enviar informações relevantes sobre produtos e promoções (apenas com consentimento)</li>
+                    <li>Entrar em contato para esclarecimentos sobre pedidos</li>
+                </ul>
+                
+                <h5>Proteção de Dados</h5>
+                <p>Implementamos medidas de segurança para proteger suas informações pessoais contra acesso não autorizado, alteração, divulgação ou destruição.</p>
+                
+                <h5>Divulgação a Terceiros</h5>
+                <p>Não vendemos, trocamos ou transferimos suas informações pessoais para terceiros, exceto quando necessário para cumprir leis, regulamentos ou processos legais.</p>
+                
+                <h5>Consentimento</h5>
+                <p>Ao utilizar nosso site, você consente com nossa política de privacidade.</p>
+                
+                <p class="mt-4"><strong>Última atualização:</strong> Maio de 2024</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">
+                        <i class="bi bi-nut-fill me-2"></i>Casa dos Parafusos
+                    </h4>
+                    <p>Especialistas em parafusos, máquinas, ferramentas e equipamentos desde 1978. Atendimento personalizado e produtos de qualidade para indústria e construção civil.</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="me-3"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio"><i class="bi bi-chevron-right"></i> Início</a></li>
+                        <li><a href="#sobre"><i class="bi bi-chevron-right"></i> Sobre</a></li>
+                        <li><a href="#atividades"><i class="bi bi-chevron-right"></i> Atividades</a></li>
+                        <li><a href="#contato"><i class="bi bi-chevron-right"></i> Contato</a></li>
+                        <li><a href="#localizacao"><i class="bi bi-chevron-right"></i> Localização</a></li>
+                        <li><a href="#politica"><i class="bi bi-chevron-right"></i> Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">Informações Legais</h4>
+                    <p><strong>CNPJ:</strong> 02.532.281/0001-59</p>
+                    <p><strong>Razão Social:</strong> G.a. Silva Parafusos, Máquinas e Ferramentas LTDA</p>
+                    <p><strong>Inscrição Estadual:</strong> Isento</p>
+                    <p><strong>Porte:</strong> Sem Enquadramento</p>
+                    <p><strong>Natureza Jurídica:</strong> Sociedade Empresária Limitada</p>
+                </div>
+            </div>
+            
+            <div class="row copyright">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Casa dos Parafusos. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Desenvolvido com <i class="bi bi-heart-fill text-danger"></i> para nossos clientes</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <a href="#inicio" class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Botão voltar ao topo
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Formulário de contato
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aqui normalmente enviaríamos os dados para um servidor
+            // Por enquanto, apenas mostraremos uma mensagem de sucesso
+            alert('Obrigado pelo seu contato! Entraremos em contato em breve.');
+            document.getElementById('contactForm').reset();
+        });
+        
+        // Suavizar rolagem para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Ativar link ativo na navegação
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.navbar-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
